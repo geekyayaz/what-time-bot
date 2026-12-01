@@ -24,8 +24,8 @@ test('tomorrow follows the input timezone rather than server UTC',()=>{
  const d=parseInput('tomorrow 06:30 IST',{now:new Date('2026-12-01T21:00:00Z')}).dates[0];
  assert.equal(d.toISOString(),'2026-12-03T01:00:00.000Z');
 });
-test('date-less input defaults to today in India',()=>{
- assert.equal(parse('18:30').dates[0].toISOString(),'2026-12-01T13:00:00.000Z');
+test('date-less input uses the caller-provided timezone',()=>{
+ assert.equal(parseInput('18:30',{now,defaultZone:'Asia/Kolkata'}).dates[0].toISOString(),'2026-12-01T13:00:00.000Z');
 });
 test('UTC, Türkiye and arbitrary IANA zones are accepted',()=>{
  assert.equal(parse('2027-07-01 18:30 TRT').dates[0].toISOString(),'2027-07-01T15:30:00.000Z');
